@@ -1,13 +1,19 @@
-### Hi there 👋
+# Hi, I'm Nikita 👋
 
-<p align="center">
-  <br><br>
-  <img width="100%" src="https://readme-typing-svg.herokuapp.com/?font=Righteous&color=E1E1E1&size=55&center=true&vCenter=true&width=1200&height=140&lines=Hello+my+name+is+Nikita;">
-  <img width="100%" src="https://readme-typing-svg.herokuapp.com/?font=Righteous&color=E1E1E1&size=50&center=true&vCenter=true&width=1400&height=140&lines=DevOps+%7C+SRE+Engineer;">
-  <img width="100%" src="https://readme-typing-svg.herokuapp.com/?font=Righteous&color=E1E1E1&size=45&center=true&vCenter=true&width=1600&height=140&lines=C%2FC%2B%2B+%7C+Python+%7C+Linux+%7C+Kubernetes;">
-</p>
+**DevOps / SRE engineer** — Kubernetes, Linux internals, C/C++ & Python. I like the boundary between infrastructure and low-level code, and I contribute fixes upstream when tools break under me.
 
-<br>
+---
+
+### 🔧 Open Source Contributions
+
+**[conan-io/conan](https://github.com/conan-io/conan)** — the C/C++ package manager (9.4k★)
+- ✅ **merged** [#19965](https://github.com/conan-io/conan/pull/19965) — fix `cppstd_flag` for the `clang-cl` driver in C++23 / C++26 / `gnu++` modes
+- 🔄 in review [#19963](https://github.com/conan-io/conan/pull/19963) — `conan.tools.gnu.is_mingw()` helper (+ [docs PR](https://github.com/conan-io/docs/pull/4447))
+- 💬 RFC [#19964](https://github.com/conan-io/conan/issues/19964) — offline sources fallback for air-gapped builds
+
+**[ollama/ollama](https://github.com/ollama/ollama)** — local LLM runtime (176k★)
+- 🔄 in review [#16661](https://github.com/ollama/ollama/pull/16661) — mlxrunner: validate affine quant params against packed tensor shapes
+- 🔄 in review [#16663](https://github.com/ollama/ollama/pull/16663) — convert: read top-level text fields for text-only gemma4 configs
 
 ---
 
@@ -16,7 +22,8 @@
 - DevOps / SRE engineer with **strong background in C/C++ and Python**
 - Deep understanding of **Linux internals, networking, processes and memory**
 - Experience operating and debugging **production systems**
-- Comfortable at the boundary between **infrastructure and low-level code**
+- Run a personal **Proxmox + Kubernetes homelab**, fully managed with **Terraform + Ansible** (IaC, no snowflakes)
+- Build **offline-first AI infrastructure**: local LLM serving, WhisperX/pyannote transcription pipeline, RAG on Qdrant
 - Prefer **automation, observability and reliability over magic**
 
 ---
@@ -32,25 +39,28 @@
 
 #### DevOps / SRE
 ![Linux](https://img.shields.io/badge/Linux-36A215.svg?style=for-the-badge&logo=linux&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-0078d7.svg?style=for-the-badge&logo=docker&logoColor=white)
 ![Kubernetes](https://img.shields.io/badge/Kubernetes-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-0078d7.svg?style=for-the-badge&logo=docker&logoColor=white)
+![Terraform](https://img.shields.io/badge/Terraform-7B42BC?style=for-the-badge&logo=terraform&logoColor=white)
+![Ansible](https://img.shields.io/badge/Ansible-EE0000?style=for-the-badge&logo=ansible&logoColor=white)
 ![Git](https://img.shields.io/badge/Git-F05033?style=for-the-badge&logo=git&logoColor=white)
 ![CI/CD](https://img.shields.io/badge/CI%2FCD-222222?style=for-the-badge&logo=githubactions&logoColor=white)
 
 #### Databases & Systems
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-0078d7.svg?style=for-the-badge&logo=postgresql&logoColor=white)
 ![MySQL](https://img.shields.io/badge/MySQL-%2300f.svg?style=for-the-badge&logo=mysql&logoColor=white)
+![Qdrant](https://img.shields.io/badge/Qdrant-DC244C?style=for-the-badge&logoColor=white)
 
 ---
 
 ### 🔬 Areas of Interest
 
 - Kubernetes internals & networking
+- Local / offline-first AI infrastructure (MLX, llama.cpp, Ollama)
 - High-load and fault-tolerant systems
 - Observability: metrics, logs, tracing
-- Performance profiling & debugging
+- Performance profiling & low-level Linux debugging (strace, perf, gdb)
 - Infrastructure automation
-- Low-level Linux debugging (strace, perf, gdb)
 
 ---
 
@@ -61,22 +71,14 @@
 - Focus on correctness and performance
 
 <p align="center">
-  <img src="https://leetcard.jacoblin.cool/HYUEHFJKhfjklkej?theme=dark&font=Roboto&ext=heatmap">
+  <img src="https://leetcard.jacoblin.cool/HYUEHFJKhfjklkej?theme=dark&font=Roboto&ext=heatmap" alt="LeetCode stats">
 </p>
 
-LeetCode profile:  
-🔗 https://leetcode.com/HYUEHFJKhfjklkej/
+🔗 [LeetCode profile](https://leetcode.com/HYUEHFJKhfjklkej/)
 
 ---
 
 ### 📫 Contacts
 
-<p align="center">
-  <a href="https://t.me/strudelll">
-    <img height="45px" src="https://play-lh.googleusercontent.com/ZU9cSsyIJZo6Oy7HTHiEPwZg0m2Crep-d5ZrfajqtsH-qgUXSqKpNA2FpPDTn-7qA5Q=w240-h480-rw" />
-  </a>
-  &nbsp;&nbsp;
-  <a href="mailto:nikita79194106849gmail.com">
-    <img height="45px" src="https://play-lh.googleusercontent.com/KSuaRLiI_FlDP8cM4MzJ23ml3og5Hxb9AapaGTMZ2GgR103mvJ3AAnoOFz1yheeQBBI=w240-h480-rw" />
-  </a>
-</p>
+[![Telegram](https://img.shields.io/badge/Telegram-2CA5E0?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/strudelll)
+[![Email](https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:nikita79194106849@gmail.com)
