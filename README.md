@@ -21,7 +21,6 @@
 **[conan-io/conan](https://github.com/conan-io/conan)** — C/C++ package manager (9.6k★)
 - ✅ **merged** [#19965](https://github.com/conan-io/conan/pull/19965) — fix `cppstd_flag` for the `clang-cl` driver in C++23 / C++26 / `gnu++` modes
 - 🔄 in review [#19963](https://github.com/conan-io/conan/pull/19963) — `conan.tools.gnu.is_mingw()` helper (+ [docs PR #4447](https://github.com/conan-io/docs/pull/4447))
-- 💬 RFC [#19964](https://github.com/conan-io/conan/issues/19964) — offline sources fallback for air-gapped builds
 
 **[ollama/ollama](https://github.com/ollama/ollama)** — local LLM runtime (190k★)
 - 🔄 in review [#16661](https://github.com/ollama/ollama/pull/16661) — `mlxrunner`: validate affine quant params against packed tensor shapes
