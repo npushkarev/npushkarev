@@ -4,6 +4,38 @@
 
 ---
 
+### ⚡ 2× NVIDIA DGX Spark (`GB10`, `sm_121`) Speed Benchmarks — `DeepSeek-V4.1-Flash-1214`
+
+<p align="center">
+  <img src="https://img.shields.io/badge/50.5K%20Cold%20Prefill-3%2C636%20tok%2Fs%20(%2B22%25)-76B900?style=flat-square&logo=nvidia&logoColor=white" alt="50.5K Prefill">
+  <img src="https://img.shields.io/badge/122.4K%20Cold%20(3--Needle)-3%2C334%20tok%2Fs%20(3%2F3)-76B900?style=flat-square" alt="122.4K Prefill">
+  <img src="https://img.shields.io/badge/T%3D1%20High--Think%20Prose-62.7%E2%80%9367.2%20tok%2Fs-A78BFA?style=flat-square" alt="T=1 Prose">
+  <img src="https://img.shields.io/badge/Code%20Edit-193.9%E2%80%93215.4%20tok%2Fs-38BDF8?style=flat-square" alt="Code Edit">
+  <img src="https://img.shields.io/badge/Active%20GPU%20RAM--314%20MB%20Saved-F59E0B?style=flat-square" alt="RAM Saved">
+  <img src="https://img.shields.io/badge/Intelligence%20Gate-100%25%20PASS-22C55E?style=flat-square" alt="Quality Gate">
+</p>
+
+<p align="center">
+  <a href="https://github.com/npushkarev/dsv41-1214-dgx-spark-toolkit">
+    <img src="assets/gb10_speed_dashboard.svg" alt="DeepSeek-V4.1-Flash-1214 on 2x NVIDIA DGX Spark GB10 Speed Dashboard" width="100%">
+  </a>
+</p>
+
+| Category | Workload (`C=1`, `1M ctx`, `VISION=1`, `EXPERT_TOPP=0.85`) | Baseline | **`v1.4.5 + 0111–0114`** | Delta / Verification |
+|---|---|---:|---:|---|
+| 🚀 **Prefill** | **`50.5K` cold prefill** (`50,492 tok`) | `2,980.3 tok/s` | **`3,635.5 tok/s`** (`13.89 s`) | **`+22.0%`** · warm **`0.344 s`** |
+| 🚀 **Prefill** | **`60.2K` / `122.4K` cold 3-needle** | `~2,980` / `3,039` | **`3,528.6` / `3,333.6 tok/s`** | **3/3 PASS** · warm `0.634 / 0.699 s` |
+| ✍️ **Prose** | **Controlled `T=1.0` `thinking=high`** (`5×768`) | `59.49 tok/s` | **`62.71 tok/s`** (peak **`67.15`**) | **`+5.4%`** · `-8.5%` ms/round |
+| ✍️ **Prose** | **Greedy prose (`T=0.0`, 512 tok)** | `71.40` / `78.57` | **`72.00` / `82.64 tok/s`** | **`+5.2%`** · `dup8 = 0.0` |
+| 💻 **Code** | **Fresh code / Executable Python** | `120.5` / `124.6` | **`118.1` / `127.7 tok/s`** | **PASS** (compiled & ran tests) |
+| 💻 **Code** | **History edit / OpenAI `prediction` edit** | `189.5` / `209.8` | **`193.9` / `215.4 tok/s`** | **All-time records** (`+2.3–2.7%`) |
+| 🧠 **Memory** | **Engram `W_K`/`W_V` (`L1`, `L15`)** | `314.4 MB/rank` | **`157.2 MB/rank` (FP8 E4M3)** | **`-314.4 MB` cluster** · `2.09×` @ `243 GB/s` |
+| ✅ **Gate** | **Full Intelligence Gate (`quality_gate_1214`)** | 100% PASS | **100% PASS** | `5/5` math · `32K` `7.61s` · `toolcheck` · `anthropiccheck` |
+
+*Full raw JSONL dataset: [`zerozik/dsv41-1214-dgx-spark-benchmarks`](https://huggingface.co/datasets/zerozik/dsv41-1214-dgx-spark-benchmarks) · Reproducible toolkit & patches: [`dsv41-1214-dgx-spark-toolkit`](https://github.com/npushkarev/dsv41-1214-dgx-spark-toolkit).*
+
+---
+
 ### 🔧 Open Source Contributions
 
 **[ashhart/TensorFold](https://github.com/ashhart/TensorFold)** — native Zig/CUDA/Metal/Vulkan LLM inference engine (2.8k★, **contributor**)
