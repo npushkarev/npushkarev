@@ -9,13 +9,14 @@
 **[ashhart/TensorFold](https://github.com/ashhart/TensorFold)** — native Zig/CUDA/Metal/Vulkan LLM inference engine (2.8k★, **contributor**)
 - ✅ **merged** [#8461](https://github.com/ashhart/TensorFold/pull/8461) — `dsv41/tp(roce)`: sync ranks before boot collectives & propagate RoCE failures instead of fake `PoolExhausted` (confirmed on a 2nd 2× OEM DGX Spark pair, credited in release notes)
 - ✅ **merged** [#8395](https://github.com/ashhart/TensorFold/pull/8395) — `tp(roce)`: `TF_TP_ROCE_CPU=auto` hybrid P-core selection (`cpu_capacity`) with zero-collision `TF_TP_PLAN_PIN` pairing on GB10 (credited in `CHANGELOG`)
-- 🟢 **READY (review passed, CI 18/18)** [#8410](https://github.com/ashhart/TensorFold/pull/8410) — `lanes(json_copy)`: strip consecutive tool line-number prefixes (`→`, `\t`, `: `, `|`) in lazy JSON shadow index for multi-line agent file edits
+- ✅ **merged** [#8410](https://github.com/ashhart/TensorFold/pull/8410) — `lanes(json_copy)`: strip consecutive tool line-number prefixes (`→`, `\t`, `: `, `|`) in lazy JSON shadow index for multi-line agent file edits (`3/3` PRs merged)
 
 **[MiaAI-Lab/DeepSeek-V4.1-Flash-1214-2x-DGX-Sparks](https://github.com/MiaAI-Lab/DeepSeek-V4.1-Flash-1214-2x-DGX-Sparks)** — 2× NVIDIA DGX Spark TP2 RoCEv2 recipe (680★)
 - ✅ **merged** [#172](https://github.com/MiaAI-Lab/DeepSeek-V4.1-Flash-1214-2x-DGX-Sparks/pull/172) — `systemd/supervise.sh`: boot-safe Docker + worker wait and live container adoption
 - ✅ **shipped in `v1.4.1` (`patch 0083`)** [#200](https://github.com/MiaAI-Lab/DeepSeek-V4.1-Flash-1214-2x-DGX-Sparks/pull/200) — RoCE boot barrier & `Agreement` check fixing `#158` (live-verified on 2× DGX Spark)
-- 🔄 in review [#236](https://github.com/MiaAI-Lab/DeepSeek-V4.1-Flash-1214-2x-DGX-Sparks/pull/236) — `patch 0094`: per-stream `pfd_fp8_scratch` fixing `0026` multi-stream CUDA race under `PF_TBO=1` (`103K` 3-needle verified)
-- 🔄 in review [#171](https://github.com/MiaAI-Lab/DeepSeek-V4.1-Flash-1214-2x-DGX-Sparks/pull/171) — verified 100% lossless `C=1` + 4K prefill preset (`local.sh.c1-example`: `3,182 tok/s` 50.5K prefill, `216.8 tok/s` copy-edit, `120.5 tok/s` fresh code, `130.1 tok/s` tool calls) & GB10 P-core notes
+- ✅ **shipped in `v1.4.3` (`patch 0095`)** [#236](https://github.com/MiaAI-Lab/DeepSeek-V4.1-Flash-1214-2x-DGX-Sparks/pull/236) — `Kernels`-owned per-stream `PfdFp8Scratch` fixing `0026` multi-stream CUDA race under `PF_TBO=1` (`103K` 3-needle verified)
+- ✅ **shipped in `v1.4.3` (`local.sh.c1-example`)** [#171](https://github.com/MiaAI-Lab/DeepSeek-V4.1-Flash-1214-2x-DGX-Sparks/pull/171) — verified `C=1` + 4K prefill preset & GB10 P-core notes
+- 🔄 **in review** [#257](https://github.com/MiaAI-Lab/DeepSeek-V4.1-Flash-1214-2x-DGX-Sparks/pull/257) — `patch 0111`: opt-in native `sm_89+`/`sm_121` FP8 `QMMA.16832` routed MoE EXL3 prefill (`PF_MOE_FP8=1`, all 7 half-bit widths `K2 ∈ {3..10}`, **`-25.0%` `gateup2`**, **`-45.5%` `rot`**, **`3,370–3,428 tok/s`** cold prefill, `100%` Intelligence Gate PASS)
 - 📊 benchmarks [#170](https://github.com/MiaAI-Lab/DeepSeek-V4.1-Flash-1214-2x-DGX-Sparks/issues/170) — full 2× DGX Spark `C=1` A/B knob matrix on `v1.4.2 + 595.112.07` (`3,182 tok/s` 50.5K prefill, `3,039 tok/s` 103K, `216.8 tok/s` copy-edit, `120.5 tok/s` code, `82.4 tok/s` RU prose, `71.6 tok/s` greedy)
 
 **[conan-io/conan](https://github.com/conan-io/conan)** — C/C++ package manager (9.6k★)
@@ -37,7 +38,7 @@
 
 | Project | Focus |
 | --- | --- |
-| [**dsv41-1214-dgx-spark-toolkit**](https://github.com/npushkarev/dsv41-1214-dgx-spark-toolkit) | 2× DGX Spark (`GB10`) `C=1` lossless + 4K prefill toolkit (`3,182 tok/s` 50K prefill, `120.5 tok/s` code, `216.8 tok/s` copy-edit, `0/300` refusals EXL3 overlay, `patch 0094`, `+2.125 GiB` `kdump` RAM reclaim) |
+| [**dsv41-1214-dgx-spark-toolkit**](https://github.com/npushkarev/dsv41-1214-dgx-spark-toolkit) | 2× DGX Spark (`GB10`) `C=1` Turbo + 4K FP8 MoE prefill toolkit (`3,370–3,428 tok/s` cold prefill, `174.7–216.8 tok/s` copy-edit, `120.5 tok/s` code, `0/300` refusals EXL3 overlay, `patch 0111`, `+2.125 GiB` `kdump` RAM reclaim) |
 | [**tensorfold-dsv41-gb10-patches**](https://github.com/npushkarev/tensorfold-dsv41-gb10-patches) | Archive of 55 custom Zig/CUDA TensorFold patches (`0069–0123`, `e19`) for 2× GB10 (`3,566 tok/s` FP8 MoE prefill) |
 | [**ai395**](https://github.com/npushkarev/ai395) | AMD Ryzen AI Max+ 395 (`Strix Halo`) local LLM stack: `llama.cpp` Vulkan, ROCm, Ollama |
 | [**icebook7-linux-fan**](https://github.com/npushkarev/icebook7-linux-fan) | Linux EC diagnostics & quiet fan control on Ryzen laptops |
