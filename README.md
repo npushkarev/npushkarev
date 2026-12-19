@@ -38,13 +38,15 @@
 
 ### 🔧 Open Source Contributions
 
-**[ashhart/TensorFold](https://github.com/ashhart/TensorFold)** — native Zig/CUDA/Metal/Vulkan LLM inference engine (2.8k★, **contributor**)
+**[ashhart/TensorFold](https://github.com/ashhart/TensorFold)** — native Zig/CUDA/Metal/Vulkan LLM inference engine (2.8k★, **contributor — 7 merged PRs**)
+- ✅ **merged** [#10373](https://github.com/ashhart/TensorFold/pull/10373) (via [#10443](https://github.com/ashhart/TensorFold/pull/10443)) — `dsv41-cuda`: opt-in native CUDA Engram `_fuse_dec` epilogue (`0` BF16 bit diffs on `sm_121a`, `5.8×–7.6×` faster than Triton, `361/361` device-host tests)
+- ✅ **merged** [#10346](https://github.com/ashhart/TensorFold/pull/10346) (via [#10446](https://github.com/ashhart/TensorFold/pull/10446)) — `server(dsml)`: recover valid `<invoke>` tool calls after self-aborted orphan parameter openers
+- ✅ **merged** [#10347](https://github.com/ashhart/TensorFold/pull/10347) (via [#10435](https://github.com/ashhart/TensorFold/pull/10435)) — `exl3(x3seg)`: 100% bit-exact branchless `bf16_sq_f64` (`0/65,536` mismatches, `0/12` GB10 token diffs) & direct segment indexing (`1.78×–2.10×`, `39` regs)
+- ✅ **merged** [#10348](https://github.com/ashhart/TensorFold/pull/10348) (via [#10437](https://github.com/ashhart/TensorFold/pull/10437)) — `dsv41(router_glue)`: pair gate/up rotations per warp in `router_group_rot` (`-50%` CTAs, `1.16×–1.20×`, `0` bit diffs)
 - ✅ **merged** [#8461](https://github.com/ashhart/TensorFold/pull/8461) — `dsv41/tp(roce)`: sync ranks before boot collectives & propagate RoCE failures instead of fake `PoolExhausted` (confirmed on a 2nd 2× OEM DGX Spark pair, credited in release notes)
 - ✅ **merged** [#8395](https://github.com/ashhart/TensorFold/pull/8395) — `tp(roce)`: `TF_TP_ROCE_CPU=auto` hybrid P-core selection (`cpu_capacity`) with zero-collision `TF_TP_PLAN_PIN` pairing on GB10 (credited in `CHANGELOG`)
 - ✅ **merged** [#8410](https://github.com/ashhart/TensorFold/pull/8410) — `lanes(json_copy)`: strip consecutive tool line-number prefixes (`→`, `\t`, `: `, `|`) in lazy JSON shadow index for multi-line agent file edits
-- 🔄 **in review** [#10346](https://github.com/ashhart/TensorFold/pull/10346) — `server(dsml)`: recover valid `<invoke>` tool calls after self-aborted orphan parameter openers (`170/170` Zig 0.17.0 tests)
-- 🔄 **in review** [#10347](https://github.com/ashhart/TensorFold/pull/10347) — `exl3(x3seg)`: 100% bit-exact branchless `bf16_sq_f64` (`0/65,536` mismatches) & direct segment indexing (`1.78×–2.10×`, `39` regs unchanged)
-- 🔄 **in review** [#10348](https://github.com/ashhart/TensorFold/pull/10348) — `dsv41(router_glue)`: pair gate/up rotations per warp in `router_group_rot` (`-50%` CTAs, `1.16×–1.20×`, `0` bit diffs)
+- 🔄 **in review** [#10374](https://github.com/ashhart/TensorFold/pull/10374) — `dsv41-cuda`: opt-in FP8 E4M3 Engram `wkv` quantization & CUDA decode/`QMMA.16832` kernels (`-50%` VRAM vs BF16, `2.0×` decode @ `243 GB/s`)
 
 **[MiaAI-Lab/DeepSeek-V4.1-Flash-1214-2x-DGX-Sparks](https://github.com/MiaAI-Lab/DeepSeek-V4.1-Flash-1214-2x-DGX-Sparks)** — 2× NVIDIA DGX Spark TP2 RoCEv2 recipe (680★)
 - ✅ **merged** [#172](https://github.com/MiaAI-Lab/DeepSeek-V4.1-Flash-1214-2x-DGX-Sparks/pull/172) — `systemd/supervise.sh`: boot-safe Docker + worker wait and live container adoption
@@ -53,7 +55,7 @@
 - ✅ **shipped in `v1.4.3` (`local.sh.c1-example`)** [#171](https://github.com/MiaAI-Lab/DeepSeek-V4.1-Flash-1214-2x-DGX-Sparks/pull/171) — verified `C=1` + 4K prefill preset & GB10 P-core notes
 - 🔄 **in review** [#257](https://github.com/MiaAI-Lab/DeepSeek-V4.1-Flash-1214-2x-DGX-Sparks/pull/257) — `patches 0111–0112`: opt-in FP8 `QMMA.16832` routed MoE EXL3 prefill (`K2 ∈ {3..10}`) + BF16 `down2` + TC router + persistent 4K ws (**`3,529–3,636 tok/s`** 50–60K / **`3,334 tok/s`** 122K cold prefill, `100%` Intelligence Gate PASS)
 - 🔄 **in review** [#262](https://github.com/MiaAI-Lab/DeepSeek-V4.1-Flash-1214-2x-DGX-Sparks/pull/262) — `patch 0113`: 100% bit-exact `C=1` decode turbo (`router_gemv` `1.6–1.9×`, `x3ld_epi.down PD=2`, graphed `top_k` Markov, DSML orphan recovery)
-- 🔄 **in review** [#263](https://github.com/MiaAI-Lab/DeepSeek-V4.1-Flash-1214-2x-DGX-Sparks/pull/263) — `patch 0114`: FP8 E4M3 Engram `W_K`/`W_V` (`-157.2 MB/rank`, `2.0×` decode @ `243 GB/s`) + native CUDA `fuse_dec` (`5.8–7.6×`) + bit-exact `x3seg.rot_in` (`2.1×`) + paired `router_group_rot` (**`62.7–67.2 tok/s`** `T=1` high-think prose, **`193.9–215.4 tok/s`** code edit)
+- 🔄 **in review** [#263](https://github.com/MiaAI-Lab/DeepSeek-V4.1-Flash-1214-2x-DGX-Sparks/pull/263) — `patch 0114`: bit-exact native CUDA `fuse_dec` (`5.8–7.6×`), `x3seg.rot_in` (`2.1×`), paired `router_group_rot` (all merged upstream in TensorFold) + opt-in FP8 E4M3 Engram `W_K`/`W_V` (`-157.2 MB/rank`, `2.0×` decode @ `243 GB/s`)
 - 📊 benchmarks [#170](https://github.com/MiaAI-Lab/DeepSeek-V4.1-Flash-1214-2x-DGX-Sparks/issues/170) — full 2× DGX Spark `C=1` A/B knob matrix on `v1.4.2–v1.4.5 + 595.112.07`
 
 **[conan-io/conan](https://github.com/conan-io/conan)** — C/C++ package manager (9.6k★)
