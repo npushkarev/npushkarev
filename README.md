@@ -21,7 +21,7 @@
   </a>
 </p>
 
-| Category | Workload (`C=1`, `1M ctx`, `VISION=1`, `EXPERT_TOPP=0.85`) | Baseline | **`v1.4.5 + 0111–0114`** | Delta / Verification |
+| Category | Workload (`C=1`, `1M ctx`, `VISION=1`, `EXPERT_TOPP=0.85`) | Baseline | **`v1.5.1+ + 0119–0122`** | Delta / Verification |
 |---|---|---:|---:|---|
 | 🚀 **Prefill** | **`50.5K` cold prefill** (`50,492 tok`) | `2,980.3 tok/s` | **`3,635.5 tok/s`** (`13.89 s`) | **`+22.0%`** · warm **`0.344 s`** |
 | 🚀 **Prefill** | **`60.2K` / `122.4K` cold 3-needle** | `~2,980` / `3,039` | **`3,528.6` / `3,333.6 tok/s`** | **3/3 PASS** · warm `0.634 / 0.699 s` |
@@ -53,7 +53,7 @@
 - ✅ **shipped in `v1.4.1` (`patch 0083`)** [#200](https://github.com/MiaAI-Lab/DeepSeek-V4.1-Flash-1214-2x-DGX-Sparks/pull/200) — RoCE boot barrier & `Agreement` check fixing `#158` (live-verified on 2× DGX Spark)
 - ✅ **shipped in `v1.4.3` (`patch 0095`)** [#236](https://github.com/MiaAI-Lab/DeepSeek-V4.1-Flash-1214-2x-DGX-Sparks/pull/236) — `Kernels`-owned per-stream `PfdFp8Scratch` fixing `0026` multi-stream CUDA race under `PF_TBO=1` (`103K` 3-needle verified)
 - ✅ **shipped in `v1.4.3` (`local.sh.c1-example`)** [#171](https://github.com/MiaAI-Lab/DeepSeek-V4.1-Flash-1214-2x-DGX-Sparks/pull/171) — verified `C=1` + 4K prefill preset & GB10 P-core notes
-- 🔄 **in review** [#257](https://github.com/MiaAI-Lab/DeepSeek-V4.1-Flash-1214-2x-DGX-Sparks/pull/257) — `patches 0111–0112`: opt-in FP8 `QMMA.16832` routed MoE EXL3 prefill (`K2 ∈ {3..10}`) + BF16 `down2` + TC router + persistent 4K ws (**`3,529–3,636 tok/s`** 50–60K / **`3,334 tok/s`** 122K cold prefill, `100%` Intelligence Gate PASS)
+- 🔄 **in review** [#257](https://github.com/MiaAI-Lab/DeepSeek-V4.1-Flash-1214-2x-DGX-Sparks/pull/257) — `patches 0111–0112`: opt-in FP8 `QMMA.16832` routed MoE EXL3 prefill (`K2 ∈ {3..10}`) + BF16 `down2` + TC router + persistent 4K ws (**`3,529–3,727 tok/s`** 50–60K / **`3,352 tok/s`** 122K cold prefill, `100%` Intelligence Gate PASS)
 - 🔄 **in review** [#262](https://github.com/MiaAI-Lab/DeepSeek-V4.1-Flash-1214-2x-DGX-Sparks/pull/262) — `patch 0113`: 100% bit-exact `C=1` decode turbo (`router_gemv` `1.6–1.9×`, `x3ld_epi.down PD=2`, graphed `top_k` Markov, DSML orphan recovery)
 - 🔄 **in review** [#263](https://github.com/MiaAI-Lab/DeepSeek-V4.1-Flash-1214-2x-DGX-Sparks/pull/263) — `patch 0114`: bit-exact native CUDA `fuse_dec` (`5.8–7.6×`), `x3seg.rot_in` (`2.1×`), paired `router_group_rot` (all merged upstream in TensorFold) + opt-in FP8 E4M3 Engram `W_K`/`W_V` (`-157.2 MB/rank`, `2.0×` decode @ `243 GB/s`)
 - 📊 benchmarks [#170](https://github.com/MiaAI-Lab/DeepSeek-V4.1-Flash-1214-2x-DGX-Sparks/issues/170) — full 2× DGX Spark `C=1` A/B knob matrix on `v1.4.2–v1.4.5 + 595.112.07`
@@ -67,7 +67,7 @@
 - 🔄 in review [#16663](https://github.com/ollama/ollama/pull/16663) — `convert`: read top-level text fields for text-only `gemma4` configs
 
 **[Hugging Face (`zerozik`)](https://huggingface.co/zerozik)** — EXL3 `mul1` releases & 2× DGX Spark (`GB10`) benchmarks
-- 🚀 **model** [`zerozik/DeepSeek-V4.1-Flash-1214-EXL3-v3-2.9bpw-Ablit`](https://huggingface.co/zerozik/DeepSeek-V4.1-Flash-1214-EXL3-v3-2.9bpw-Ablit) — ready-to-run 1M-context EXL3 `2.9bpw mul1` checkpoint (`0/300` hard refusals, `3,636 tok/s` 50.5K / `3,334 tok/s` 122.4K cold prefill, `62.7–67.2 tok/s` `T=1` high-think prose, `193.9–215.4 tok/s` code edit)
+- 🚀 **model** [`zerozik/DeepSeek-V4.1-Flash-1214-EXL3-v3-2.9bpw-Ablit`](https://huggingface.co/zerozik/DeepSeek-V4.1-Flash-1214-EXL3-v3-2.9bpw-Ablit) — ready-to-run 1M-context EXL3 `2.9bpw mul1` checkpoint (`0/300` hard refusals, `3,727 tok/s` 50.5K / `3,352 tok/s` 122.4K cold prefill, `62.7–67.2 tok/s` `T=1` high-think prose, `193.9–215.4 tok/s` code edit)
 - 🧩 **overlay** [`zerozik/DeepSeek-V4.1-Flash-1214-EXL3-mul1-wo_b-drowzeys-ablit`](https://huggingface.co/zerozik/DeepSeek-V4.1-Flash-1214-EXL3-mul1-wo_b-drowzeys-ablit) — `651 MB` drop-in EXL3 `5.0 bpw mul1` `L10–35 attn.wo_b` overlay + 1-cmd installer (`mean_roundtrip_nmse = 0.001152`; [Community PR #1](https://huggingface.co/drowzeys/keys-DeepSeekv4.1-1214-unleashed-diablo/discussions/1))
 - 📊 **dataset** [`zerozik/dsv41-1214-dgx-spark-benchmarks`](https://huggingface.co/datasets/zerozik/dsv41-1214-dgx-spark-benchmarks) — reproducible 2× DGX Spark (`GB10`, `sm_121`) A/B speed & intelligence runs (`16` runs), `60K–122K` 3-needle, controlled `T=1` high-think prose & `15` GB10 CUDA kernel microbenchmarks
 
@@ -77,7 +77,7 @@
 
 | Project | Focus |
 | --- | --- |
-| [**dsv41-1214-dgx-spark-toolkit**](https://github.com/npushkarev/dsv41-1214-dgx-spark-toolkit) | 2× DGX Spark (`GB10`) `C=1` Turbo + FP8 MoE/Engram stack (`patches 0111–0114`, **`3,636 tok/s`** 50K / **`3,334 tok/s`** 122K cold prefill, **`62.7–67.2 tok/s`** `T=1` high-think prose, **`193.9–215.4 tok/s`** code edit, **`-314 MB`** GPU RAM, `0/300` refusals EXL3 overlay, `+2.125 GiB` `kdump` RAM reclaim) |
+| [**dsv41-1214-dgx-spark-toolkit**](https://github.com/npushkarev/dsv41-1214-dgx-spark-toolkit) | 2× DGX Spark (`GB10`) `C=1` Turbo + FP8 MoE/Engram stack (`patches 0111–0114`, **`3,727 tok/s`** 50K / **`3,352 tok/s`** 122K cold prefill, **`62.7–67.2 tok/s`** `T=1` high-think prose, **`193.9–215.4 tok/s`** code edit, **`-314 MB`** GPU RAM, `0/300` refusals EXL3 overlay, `+2.125 GiB` `kdump` RAM reclaim) |
 | [**titan2-linux**](https://github.com/npushkarev/titan2-linux) | Native Linux 7.2 (Ubuntu 24.04 ARM64) on Unihertz Titan 2 (`MT6878`): Mali-G615 Panthor GPU, dual displays, 33 checkpatch-strict kernel drivers & 9 mainline patch series |
 | [**tensorfold-dsv41-gb10-patches**](https://github.com/npushkarev/tensorfold-dsv41-gb10-patches) | Archive of 55 custom Zig/CUDA TensorFold patches (`0069–0123`, `e19`) for 2× GB10 (`3,566 tok/s` FP8 MoE prefill) |
 | [**ai395**](https://github.com/npushkarev/ai395) | AMD Ryzen AI Max+ 395 (`Strix Halo`) local LLM stack: `llama.cpp` Vulkan, ROCm, Ollama |
