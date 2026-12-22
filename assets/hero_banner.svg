@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="276" viewBox="0 0 1200 276" role="img" aria-label="Nikita Pushkarev — DevOps / SRE, Kubernetes and Local LLM Systems Engineer">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#0B1120"/>
+    <stop offset="55%" stop-color="#0F172A"/>
+    <stop offset="100%" stop-color="#111827"/>
+  </linearGradient>
+  <linearGradient id="barAccent" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#38BDF8"/>
+    <stop offset="100%" stop-color="#76B900"/>
+  </linearGradient>
+  <linearGradient id="topLine" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.9"/>
+    <stop offset="50%" stop-color="#76B900" stop-opacity="0.9"/>
+    <stop offset="100%" stop-color="#A78BFA" stop-opacity="0.7"/>
+  </linearGradient>
+  <radialGradient id="glowCyan" cx="84%" cy="18%" r="42%">
+    <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.14"/>
+    <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="glowGreen" cx="18%" cy="88%" r="36%">
+    <stop offset="0%" stop-color="#76B900" stop-opacity="0.10"/>
+    <stop offset="100%" stop-color="#76B900" stop-opacity="0"/>
+  </radialGradient>
+  <pattern id="dotGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+    <circle cx="2" cy="2" r="1" fill="#334155" opacity="0.35"/>
+  </pattern>
+  <clipPath id="frameClip">
+    <rect width="1200" height="276" rx="16"/>
+  </clipPath>
+  <clipPath id="card1Clip"><rect x="28" y="138" width="274" height="110" rx="12"/></clipPath>
+  <clipPath id="card2Clip"><rect x="318" y="138" width="274" height="110" rx="12"/></clipPath>
+  <clipPath id="card3Clip"><rect x="608" y="138" width="274" height="110" rx="12"/></clipPath>
+  <clipPath id="card4Clip"><rect x="898" y="138" width="274" height="110" rx="12"/></clipPath>
+</defs>
+
+<g clip-path="url(#frameClip)">
+  <!-- Base surface & subtle technical texture -->
+  <rect width="1200" height="276" fill="url(#bg)"/>
+  <rect width="1200" height="276" fill="url(#dotGrid)"/>
+  <rect width="1200" height="276" fill="url(#glowCyan)"/>
+  <rect width="1200" height="276" fill="url(#glowGreen)"/>
+  <rect x="0" y="0" width="1200" height="3" fill="url(#topLine)"/>
+</g>
+<rect x="1" y="1" width="1198" height="274" rx="15" fill="none" stroke="#1F2937" stroke-width="1.5"/>
+
+<!-- Left Identity Block -->
+<rect x="28" y="28" width="6" height="84" rx="3" fill="url(#barAccent)"/>
+<text x="48" y="57" fill="#F9FAFB" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="28" font-weight="800" letter-spacing="-0.4">Nikita Pushkarev</text>
+<rect x="292" y="36" width="112" height="24" rx="12" fill="#0F172A" stroke="#1E293B" stroke-width="1"/>
+<text x="348" y="52" text-anchor="middle" fill="#94A3B8" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11.5" font-weight="600">@npushkarev</text>
+
+<text x="48" y="83" fill="#E2E8F0" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="15" font-weight="600">DevOps / SRE  <tspan fill="#38BDF8">&#x00B7;</tspan>  Kubernetes  <tspan fill="#76B900">&#x00B7;</tspan>  Local LLM &amp; CUDA Systems Engineer</text>
+<text x="48" y="106" fill="#94A3B8" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12">Linux Internals &#x00B7; C/C++ &#x00B7; Zig &#x00B7; CUDA (sm_121) &#x00B7; Python &#x00B7; Terraform / Ansible &#x00B7; 200GbE RoCEv2</text>
+
+<!-- Right Live-Lab Status Card -->
+<rect x="854" y="26" width="318" height="88" rx="12" fill="#0F172A" fill-opacity="0.92" stroke="#1E293B" stroke-width="1"/>
+<circle cx="876" cy="46" r="4.5" fill="#22C55E"/>
+<text x="888" y="50" fill="#94A3B8" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5" font-weight="700" letter-spacing="0.8">PRODUCTION HOME LAB</text>
+<text x="872" y="74" fill="#F8FAFC" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="13.5" font-weight="700">2&#x00D7; NVIDIA DGX Spark (GB10, 1M ctx)</text>
+<text x="872" y="96" fill="#38BDF8" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11.5">Proxmox &#x00B7; Kubernetes &#x00B7; EXL3 &#x00B7; RoCEv2</text>
+
+<!-- Bottom 4 KPI Cards (width=274, gap=16 => 28 + 4*274 + 3*16 = 1172) -->
+<!-- Card 1: Open Source -->
+<rect x="28" y="138" width="274" height="110" rx="12" fill="#0F172A" fill-opacity="0.94" stroke="#1E293B" stroke-width="1"/>
+<rect x="28" y="138" width="274" height="3" fill="#38BDF8" clip-path="url(#card1Clip)"/>
+<text x="44" y="162" fill="#94A3B8" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5" font-weight="700" letter-spacing="0.6">UPSTREAM OPEN SOURCE</text>
+<text x="44" y="196" fill="#F8FAFC" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="25" font-weight="800">12 PRs</text>
+<rect x="138" y="177" width="126" height="22" rx="6" fill="#052E16" stroke="#166534" stroke-width="1"/>
+<text x="201" y="192" text-anchor="middle" fill="#4ADE80" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10" font-weight="700">MERGED / SHIPPED</text>
+<text x="44" y="218" fill="#CBD5E1" font-family="ui-sans-serif,system-ui,sans-serif" font-size="12" font-weight="600">7 TensorFold &#x00B7; 4 MiaAI-Lab &#x00B7; 1 Conan</text>
+<text x="44" y="235" fill="#64748B" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5">+ 7 PRs in review (CUDA, EXL3, Ollama)</text>
+
+<!-- Card 2: DevOps & Kubernetes -->
+<rect x="318" y="138" width="274" height="110" rx="12" fill="#0F172A" fill-opacity="0.94" stroke="#1E293B" stroke-width="1"/>
+<rect x="318" y="138" width="274" height="3" fill="#38BDF8" clip-path="url(#card2Clip)"/>
+<text x="334" y="162" fill="#94A3B8" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5" font-weight="700" letter-spacing="0.6">DEVOPS / SRE &#x00B7; KUBERNETES</text>
+<text x="334" y="196" fill="#F8FAFC" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="25" font-weight="800">10 Maps</text>
+<rect x="446" y="177" width="90" height="22" rx="6" fill="#082F49" stroke="#0369A1" stroke-width="1"/>
+<text x="491" y="192" text-anchor="middle" fill="#38BDF8" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10" font-weight="700">LIVE ATLAS</text>
+<text x="334" y="218" fill="#CBD5E1" font-family="ui-sans-serif,system-ui,sans-serif" font-size="12" font-weight="600">32 incident scenarios &#x00B7; 100 Q&amp;A</text>
+<text x="334" y="235" fill="#64748B" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5">Multi-DC HA &#x00B7; Vault &#x00B7; Argo CD &#x00B7; PromQL</text>
+
+<!-- Card 3: Local LLM & CUDA -->
+<rect x="608" y="138" width="274" height="110" rx="12" fill="#0F172A" fill-opacity="0.94" stroke="#1E293B" stroke-width="1"/>
+<rect x="608" y="138" width="274" height="3" fill="#76B900" clip-path="url(#card3Clip)"/>
+<text x="624" y="162" fill="#94A3B8" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5" font-weight="700" letter-spacing="0.6">BLACKWELL GB10 &#x00B7; CUDA</text>
+<text x="624" y="196" fill="#76B900" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="25" font-weight="800">3,727</text>
+<text x="703" y="196" fill="#94A3B8" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12.5" font-weight="700">tok/s</text>
+<rect x="758" y="177" width="60" height="22" rx="6" fill="#1A2E05" stroke="#4D7C0F" stroke-width="1"/>
+<text x="788" y="192" text-anchor="middle" fill="#A3E635" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10" font-weight="700">+25.0%</text>
+<text x="624" y="218" fill="#CBD5E1" font-family="ui-sans-serif,system-ui,sans-serif" font-size="12" font-weight="600">50.5K prefill &#x00B7; 215.4 tok/s edit</text>
+<text x="624" y="235" fill="#64748B" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5">9/9 parity vs Cloud &#x00B7; 420+ HF DL</text>
+
+<!-- Card 4: Linux Kernel & Hardware -->
+<rect x="898" y="138" width="274" height="110" rx="12" fill="#0F172A" fill-opacity="0.94" stroke="#1E293B" stroke-width="1"/>
+<rect x="898" y="138" width="274" height="3" fill="#A78BFA" clip-path="url(#card4Clip)"/>
+<text x="914" y="162" fill="#94A3B8" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5" font-weight="700" letter-spacing="0.6">LINUX KERNEL &amp; HARDWARE</text>
+<text x="914" y="196" fill="#C4B5FD" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="25" font-weight="800">33</text>
+<text x="958" y="196" fill="#94A3B8" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12.5" font-weight="700">drivers</text>
+<rect x="1030" y="177" width="84" height="22" rx="6" fill="#2E1065" stroke="#6D28D9" stroke-width="1"/>
+<text x="1072" y="192" text-anchor="middle" fill="#DDD6FE" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10" font-weight="700">LINUX 7.2</text>
+<text x="914" y="218" fill="#CBD5E1" font-family="ui-sans-serif,system-ui,sans-serif" font-size="12" font-weight="600">ARM64 bring-up &#x00B7; 9 mainline series</text>
+<text x="914" y="235" fill="#64748B" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5">Panthor GPU &#x00B7; EC fan &#x00B7; Strix Halo</text>
+</svg>
