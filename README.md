@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://npushkarev.github.io/kubernetes-map/"><img src="https://img.shields.io/badge/Live_Demo-Kubernetes_Atlas-326CE5?style=flat-square&logo=kubernetes&logoColor=white" alt="Kubernetes Atlas"></a>
-  <a href="https://huggingface.co/zerozik"><img src="https://img.shields.io/badge/Hugging_Face-zerozik_(420%2B_DL)-FFD21E?style=flat-square&logo=huggingface&logoColor=black" alt="Hugging Face"></a>
+  <a href="https://huggingface.co/zerozik"><img src="https://img.shields.io/badge/Hugging_Face-zerozik_(800%2B_DL)-FFD21E?style=flat-square&logo=huggingface&logoColor=black" alt="Hugging Face"></a>
   <a href="https://www.linkedin.com/in/npushkarev/"><img src="https://img.shields.io/badge/LinkedIn-npushkarev-0A66C2?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
   <a href="https://t.me/strudelll"><img src="https://img.shields.io/badge/Telegram-%40strudelll-2CA5E0?style=flat-square&logo=telegram&logoColor=white" alt="Telegram"></a>
   <a href="mailto:nikita79194106849@gmail.com"><img src="https://img.shields.io/badge/Email-Contact-D14836?style=flat-square&logo=gmail&logoColor=white" alt="Email"></a>
@@ -19,7 +19,8 @@
 | Project | Domain | Highlights |
 | --- | --- | --- |
 | [**kubernetes-map**](https://github.com/npushkarev/kubernetes-map) · [**Live Atlas ↗**](https://npushkarev.github.io/kubernetes-map/) | **DevOps / SRE · K8s** | Interactive Kubernetes architecture guide modeled on a multi-DC banking platform: **10 interactive diagrams**, **32 incident scenarios** (`503`, `CrashLoopBackOff`, `FailedMount`, DC failover, Stand-In), **100 SRE interview Q&A**, downloadable SVG/PNG/PDF |
-| [**dsv41-1214-dgx-spark-toolkit**](https://github.com/npushkarev/dsv41-1214-dgx-spark-toolkit) | **AI Infra · CUDA** | Reproducible 2× NVIDIA DGX Spark (`GB10`) stack for `DeepSeek-V4.1-Flash-1214` (`v1.5.2 + 0119–0122`): **`3,727 tok/s`** 50.5K / **`3,352 tok/s`** 119K cold prefill, **`215.4 tok/s`** edit, **`-314 MB`** GPU RAM, `0/300` refusals EXL3 overlay, `+2.125 GiB` `kdump` reclaim |
+| [**dsv41-1214-dgx-spark-toolkit**](https://github.com/npushkarev/dsv41-1214-dgx-spark-toolkit) (`5★`) | **AI Infra · CUDA** | Reproducible 2× NVIDIA DGX Spark (`GB10`) stack for `DeepSeek-V4.1-Flash-1214` (`v1.6.1+`, patches `0160–0170`): **`DSpine2-b8 v3`** (**`109.2 tok/s`** avg / **`174 tok/s`** peak, **`+2.24×`**), **`0xMagnus Looped v2`** (`LoopLoRA r=24` + `L35 halt_head` + `LoopCD-Hidden`, **`18/18`** hard suite), **`3,659 / 3,477 tok/s`** `128K/256K` cold prefill, `4.8 GiB` High-IQ `K6/K8` overlay, `0-ULP` Head Screen (`3.05×`), **`43.5 s`** boot |
+| [**dsv41-sec-audit**](https://github.com/npushkarev/dsv41-sec-audit) | **AppSec · AI Agents** | Local defensive source-code security auditor for `DeepSeek-V4.1-Flash-1214` on 2× DGX Spark: offline `Semgrep` + `ast-grep` + `ripgrep` + `Bandit` recon, KV-prefix caching, hardened `--network none` Docker patch verification, SARIF 2.1.0 & Markdown reports (**`10/10`** live vulns caught, **`0/4`** false positives) |
 | [**titan2-linux**](https://github.com/npushkarev/titan2-linux) | **Linux Kernel** | Native **Linux 7.2** (Ubuntu 24.04 ARM64) bring-up on Unihertz Titan 2 (`MT6878`): Mali-G615 Panthor GPU, dual displays, **33 checkpatch-strict kernel drivers** & **9 mainline patch series** |
 | [**tensorfold-dsv41-gb10-patches**](https://github.com/npushkarev/tensorfold-dsv41-gb10-patches) | **Zig · CUDA** | Archive of **55 custom Zig/CUDA patches** (`0069–0123`) targeting Blackwell `sm_121` tensor cores, RoCEv2 TP2 collectives & EXL3 kernels |
 | [**ai395**](https://github.com/npushkarev/ai395) & [**icebook7-linux-fan**](https://github.com/npushkarev/icebook7-linux-fan) | **Linux Hardware** | Bare-metal enablement: AMD Strix Halo (`Ryzen AI Max+ 395`) Vulkan/ROCm inference stack & Ryzen laptop EC diagnostics / quiet fan control |
@@ -31,14 +32,14 @@
 
 | Repository | Status | Core Contributions |
 | --- | --- | --- |
-| [**ashhart/TensorFold**](https://github.com/ashhart/TensorFold) (`2.8k★`) | **7 merged** · 1 open | Bit-exact Blackwell CUDA kernels (`fuse_dec` `7.6×`, `x3seg` `2.1×`, `router_group_rot` `1.2×`), RoCEv2 TP2 boot barrier & P-core pinning, DSML tool-call recovery, FP8 Engram WKV |
-| [**MiaAI-Lab/DeepSeek-V4.1-2x-DGX-Sparks**](https://github.com/MiaAI-Lab/DeepSeek-V4.1-Flash-1214-2x-DGX-Sparks) (`764★`) | **4 shipped** · 3 open | Boot-safe systemd supervision, RoCE boot barrier (`v1.4.1`), multi-stream CUDA race fix (`v1.4.3`), `C=1` preset, FP8 MoE prefill (`+21.2%` independently confirmed on `#257`) |
+| [**ashhart/TensorFold**](https://github.com/ashhart/TensorFold) (`2.9k★`) | **7 merged** | Bit-exact Blackwell CUDA kernels (`fuse_dec` `7.6×`, `x3seg` `2.1×`, `router_group_rot` `1.2×`), RoCEv2 TP2 boot barrier & P-core pinning, DSML tool-call recovery, JSON shadow index |
+| [**MiaAI-Lab/DeepSeek-V4.1-2x-DGX-Sparks**](https://github.com/MiaAI-Lab/DeepSeek-V4.1-Flash-1214-2x-DGX-Sparks) (`821★`) | **7 shipped** · 8 open | Shipped in `v1.4.1–v1.6.1`: systemd supervision, RoCE boot barrier, `PfdFp8Scratch` race fix, FP8 MoE prefill (`0129–0130`), `C=1` decode turbo (`0131`), FP8 Engram WKV + CUDA `fuse_dec` (`0132`). In review: `0-ULP` TC Head Screen (`#361`), `dense_gb10` `k2=12` (`#362`), DSML/grammar/session/Engram hardening (`#352–#358`) |
 | [**conan-io/conan**](https://github.com/conan-io/conan) (`9.6k★`) | **1 merged** · 1 open | `clang-cl` C++23 / C++26 / `gnu++` `cppstd_flag` fix ([#19965](https://github.com/conan-io/conan/pull/19965)), `conan.tools.gnu.is_mingw()` helper ([#19963](https://github.com/conan-io/conan/pull/19963)) |
-| [**ollama/ollama**](https://github.com/ollama/ollama) (`191k★`) | 2 open | `mlxrunner` affine quant shape validation ([#16661](https://github.com/ollama/ollama/pull/16661)), `gemma4` text-only config conversion ([#16663](https://github.com/ollama/ollama/pull/16663)) |
-| [**Hugging Face (`zerozik`)**](https://huggingface.co/zerozik) (`420+ DL · 7★`) | **3 releases** | Ready-to-run EXL3 `2.9bpw mul1` checkpoint, `651 MB` drop-in abliterated overlay & reproducible 2× GB10 A/B benchmark dataset |
+| [**ollama/ollama**](https://github.com/ollama/ollama) (`192k★`) | 2 open | `mlxrunner` affine quant shape validation ([#16661](https://github.com/ollama/ollama/pull/16661)), `gemma4` text-only config conversion ([#16663](https://github.com/ollama/ollama/pull/16663)) |
+| [**Hugging Face (`zerozik`)**](https://huggingface.co/zerozik) (`800+ DL · 10★`) | **4 releases** | EXL3 `2.9bpw mul1` checkpoint (`478 DL`), `4.8 GiB` High-IQ `K6/K8` overlay, `651 MB` `wo_b` abliterated overlay (`6★`), 2× GB10 A/B benchmark dataset (`329 DL`) |
 
 <details>
-<summary><b>Full PR &amp; Release Ledger</b> (12 merged/shipped · 7 in review · 3 Hugging Face releases)</summary>
+<summary><b>Full PR &amp; Release Ledger</b> (15 merged/shipped · 11 in review · 4 Hugging Face releases)</summary>
 
 <br>
 
@@ -50,16 +51,23 @@
 - ✅ **merged** [#8461](https://github.com/ashhart/TensorFold/pull/8461) — `dsv41/tp(roce)`: sync ranks before boot collectives & propagate RoCE failures instead of fake `PoolExhausted` (credited in release notes)
 - ✅ **merged** [#8395](https://github.com/ashhart/TensorFold/pull/8395) — `tp(roce)`: `TF_TP_ROCE_CPU=auto` hybrid P-core selection (`cpu_capacity`) with zero-collision `TF_TP_PLAN_PIN` pairing on GB10
 - ✅ **merged** [#8410](https://github.com/ashhart/TensorFold/pull/8410) — `lanes(json_copy)`: strip consecutive tool line-number prefixes in lazy JSON shadow index for multi-line agent edits
-- 🔄 **in review** [#10374](https://github.com/ashhart/TensorFold/pull/10374) — `dsv41-cuda`: opt-in FP8 E4M3 Engram `wkv` quantization & CUDA decode/`QMMA.16832` kernels (`-50%` VRAM vs BF16, `2.0×` decode @ `243 GB/s`)
 
 **[MiaAI-Lab/DeepSeek-V4.1-Flash-1214-2x-DGX-Sparks](https://github.com/MiaAI-Lab/DeepSeek-V4.1-Flash-1214-2x-DGX-Sparks)** — 2× NVIDIA DGX Spark TP2 RoCEv2 recipe
 - ✅ **merged** [#172](https://github.com/MiaAI-Lab/DeepSeek-V4.1-Flash-1214-2x-DGX-Sparks/pull/172) — `systemd/supervise.sh`: boot-safe Docker + worker wait and live container adoption
 - ✅ **shipped (`v1.4.1`)** [#200](https://github.com/MiaAI-Lab/DeepSeek-V4.1-Flash-1214-2x-DGX-Sparks/pull/200) — RoCE boot barrier & `Agreement` check fixing `#158`
 - ✅ **shipped (`v1.4.3`)** [#236](https://github.com/MiaAI-Lab/DeepSeek-V4.1-Flash-1214-2x-DGX-Sparks/pull/236) — `Kernels`-owned per-stream `PfdFp8Scratch` fixing `0026` multi-stream CUDA race under `PF_TBO=1`
 - ✅ **shipped (`v1.4.3`)** [#171](https://github.com/MiaAI-Lab/DeepSeek-V4.1-Flash-1214-2x-DGX-Sparks/pull/171) — verified `C=1` + 4K prefill preset & GB10 P-core notes
-- 🔄 **in review** [#257](https://github.com/MiaAI-Lab/DeepSeek-V4.1-Flash-1214-2x-DGX-Sparks/pull/257) — `patches 0119–0120`: opt-in FP8 `QMMA.16832` routed MoE EXL3 prefill + BF16 `down2` + TC router + persistent 4K ws (`3,727 tok/s` 50.5K; independently confirmed at `+21.2%` / `3,518 tok/s` on 49.5K by `@karypid`)
-- 🔄 **in review** [#262](https://github.com/MiaAI-Lab/DeepSeek-V4.1-Flash-1214-2x-DGX-Sparks/pull/262) — `patch 0121`: 100% bit-exact `C=1` decode turbo (`router_gemv` `1.6–1.9×`, `x3ld_epi.down PD=2`, graphed `top_k` Markov, DSML orphan recovery)
-- 🔄 **in review** [#263](https://github.com/MiaAI-Lab/DeepSeek-V4.1-Flash-1214-2x-DGX-Sparks/pull/263) — `patch 0122`: bit-exact native CUDA `fuse_dec` + `x3seg.rot_in` + paired `router_group_rot` + opt-in FP8 E4M3 Engram `W_K`/`W_V` (`-157.2 MB/rank`, `2.0×` decode)
+- ✅ **shipped (`v1.6.0`, `0129–0130`)** [#257](https://github.com/MiaAI-Lab/DeepSeek-V4.1-Flash-1214-2x-DGX-Sparks/pull/257) — opt-in FP8 `QMMA.16832` routed MoE EXL3 prefill + BF16 `down2` + TC router + persistent 4K ws (`3,727 tok/s` 50.5K; independently confirmed at `+21.2%` by `@karypid`)
+- ✅ **shipped (`v1.6.1`, `0131`)** [#262](https://github.com/MiaAI-Lab/DeepSeek-V4.1-Flash-1214-2x-DGX-Sparks/pull/262) — bit-exact `C=1` decode turbo (`router_gemv` `1.6–1.9×`, `x3ld_epi.down PD=2`, graphed `top_k` Markov, DSML orphan recovery)
+- ✅ **shipped (`v1.6.1`, `0132`)** [#263](https://github.com/MiaAI-Lab/DeepSeek-V4.1-Flash-1214-2x-DGX-Sparks/pull/263) — bit-exact native CUDA `fuse_dec` + `x3seg.rot_in` + paired `router_group_rot` + opt-in FP8 E4M3 Engram `W_K`/`W_V` (`-157.2 MB/rank`, `2.0×` decode)
+- 🔄 **in review** [#361](https://github.com/MiaAI-Lab/DeepSeek-V4.1-Flash-1214-2x-DGX-Sparks/pull/361) — `0-ULP` Certified 4-bit/5-bit TC shadow LM-head screen (`HEAD_SCREEN=0|4|5`, `3.05×` LM-head speedup, temperature-aware exact `min_p`)
+- 🔄 **in review** [#362](https://github.com/MiaAI-Lab/DeepSeek-V4.1-Flash-1214-2x-DGX-Sparks/pull/362) — unlock `dense_gb10` 8-warp split-K for `6.0 bpw` (`k2=12`) dense projections
+- 🔄 **in review** [#358](https://github.com/MiaAI-Lab/DeepSeek-V4.1-Flash-1214-2x-DGX-Sparks/pull/358) — session identity eviction (`Spill`/`evictNamed`/`Want.resolve`) and sync/async disk-fault survival (`#337`)
+- 🔄 **in review** [#357](https://github.com/MiaAI-Lab/DeepSeek-V4.1-Flash-1214-2x-DGX-Sparks/pull/357) — opt-in shared cuBLASLt BF16 decode plan for batch-invariant GEMMs (`#160`)
+- 🔄 **in review** [#356](https://github.com/MiaAI-Lab/DeepSeek-V4.1-Flash-1214-2x-DGX-Sparks/pull/356) — expose `LOOP_GUARD_STOP` (`--loop-guard-stop`) to halt agent loop storms (`#330`)
+- 🔄 **in review** [#354](https://github.com/MiaAI-Lab/DeepSeek-V4.1-Flash-1214-2x-DGX-Sparks/pull/354) — bound Engram `io_uring`/AIO reap waits (scaling with `TF_DSV41_ENGRAM_WAIT_S`) and lower default gate wait to `60 s` (`#295`)
+- 🔄 **in review** [#353](https://github.com/MiaAI-Lab/DeepSeek-V4.1-Flash-1214-2x-DGX-Sparks/pull/353) — trigger DSML auto grammar on native calls, recover ASCII drift, unclosed multi-block DSML & `tool_call` wrapper (`#329`)
+- 🔄 **in review** [#352](https://github.com/MiaAI-Lab/DeepSeek-V4.1-Flash-1214-2x-DGX-Sparks/pull/352) — opt-in `TOOL_NONE_GRAMMAR` decode suppression & truncated DSML opener stripping (`#336`)
 - 📊 **benchmarks** [#170](https://github.com/MiaAI-Lab/DeepSeek-V4.1-Flash-1214-2x-DGX-Sparks/issues/170) — full 2× DGX Spark `C=1` A/B knob matrix
 
 **[conan-io/conan](https://github.com/conan-io/conan)** & **[ollama/ollama](https://github.com/ollama/ollama)**
@@ -69,9 +77,10 @@
 - 🔄 **in review** [ollama#16663](https://github.com/ollama/ollama/pull/16663) — `convert`: read top-level text fields for text-only `gemma4` configs
 
 **[Hugging Face (`zerozik`)](https://huggingface.co/zerozik)**
-- 🚀 **model** [`zerozik/DeepSeek-V4.1-Flash-1214-EXL3-v3-2.9bpw-Ablit`](https://huggingface.co/zerozik/DeepSeek-V4.1-Flash-1214-EXL3-v3-2.9bpw-Ablit) — ready-to-run 1M-context EXL3 `2.9bpw mul1` checkpoint (`0/300` refusals)
-- 🧩 **overlay** [`zerozik/DeepSeek-V4.1-Flash-1214-EXL3-mul1-wo_b-drowzeys-ablit`](https://huggingface.co/zerozik/DeepSeek-V4.1-Flash-1214-EXL3-mul1-wo_b-drowzeys-ablit) — `651 MB` drop-in `L10–35 attn.wo_b` EXL3 `5.0 bpw mul1` overlay (`mean_roundtrip_nmse = 0.001152`)
-- 📊 **dataset** [`zerozik/dsv41-1214-dgx-spark-benchmarks`](https://huggingface.co/datasets/zerozik/dsv41-1214-dgx-spark-benchmarks) — raw JSONL A/B throughput, 122K 3-needle, `T=1` prose & `15` GB10 CUDA kernel microbenchmarks
+- 🚀 **model** [`zerozik/DeepSeek-V4.1-Flash-1214-EXL3-v3-2.9bpw-Ablit`](https://huggingface.co/zerozik/DeepSeek-V4.1-Flash-1214-EXL3-v3-2.9bpw-Ablit) — ready-to-run 1M-context EXL3 `2.9bpw mul1` checkpoint (`478 DL · 3★`, `0/300` refusals)
+- 🧠 **overlay** [`zerozik/DeepSeek-V4.1-Flash-1214-EXL3-mul1-high-iq-overlay`](https://huggingface.co/zerozik/DeepSeek-V4.1-Flash-1214-EXL3-mul1-high-iq-overlay) — `4.8 GiB` drop-in `K6/K8` High-IQ quantization overlay (`-36.4%` mean KL on sensitive tensors, `+37%` hard reasoning lift)
+- 🧩 **overlay** [`zerozik/DeepSeek-V4.1-Flash-1214-EXL3-mul1-wo_b-drowzeys-ablit`](https://huggingface.co/zerozik/DeepSeek-V4.1-Flash-1214-EXL3-mul1-wo_b-drowzeys-ablit) — `651 MB` drop-in `L10–35 attn.wo_b` EXL3 `5.0 bpw mul1` overlay (`6★`, `mean_roundtrip_nmse = 0.001152`)
+- 📊 **dataset** [`zerozik/dsv41-1214-dgx-spark-benchmarks`](https://huggingface.co/datasets/zerozik/dsv41-1214-dgx-spark-benchmarks) — raw JSONL A/B throughput, 128K/256K needles, `T=1` prose & GB10 CUDA kernel microbenchmarks (`329 DL · 1★`)
 
 </details>
 
@@ -85,15 +94,15 @@
   </a>
 </p>
 
-| Metric (`DeepSeek-V4.1-Flash-1214`, `C=1`, `1M ctx`, `VISION=1`) | Baseline | **`v1.5.2 + 0119–0122`** | Verification |
+| Metric (`DeepSeek-V4.1-Flash-1214`, `C=1`, `1M ctx`, `VISION=1`) | Baseline (`v1.4.2`) | **`v1.6.1+` · `DSpine2-b8 v3` + `Looped v2`** | Verification |
 | --- | ---: | ---: | --- |
-| 🚀 **Cold Prefill (`50.5K` / `119.1K` 3-needle)** | `2,980` / `3,039` | **`3,727`** / **`3,352 tok/s`** | **`+25.0%`** · 3/3 PASS · `#257` confirmed `+21.2%` by `@karypid` |
-| ✍️ **Prose (`T=1` high-think / `T=0` greedy)** | `59.5` / `78.6` | **`62.7`** (`67.2` pk) / **`82.6 tok/s`** | **`+5.4%`** · `dup8 = 0.0` |
-| 💻 **Code (Executable Python / Prediction edit)** | `124.6` / `209.8` | **`127.7`** / **`215.4 tok/s`** | Compiled & passed tests · all-time records |
-| 🧠 **Cluster Headroom & Cold Boot** | `4.9/4.2 GiB` (`419 s`) | **`10.6/9.2 GiB`** (**`303.6 s`**) | **`-28%` boot** · `2×1M` pool · `0` graph evicts |
-| ✅ **Intelligence Gate & Cloud Parity** | 100% PASS | **100% PASS · `9/9` vs Cloud** | Blind head-to-head parity on math, Raft, Div1 DP, sec audit (`0/300` refusals) |
+| ⚡ **Speculative Decode (`DSpine2-b8 v3` + `Looped v2`)** | `48.8 tok/s` | **`109.2 tok/s`** (**`174 tok/s`** peak) | **`+2.24×`** · `4.4–5.0` avg accept/step · `LoopCD-Hidden` `ω=0.30` |
+| 🚀 **Cold Prefill (`128K` / `256K` needle)** | `2,980` / `—` | **`3,659`** / **`3,477 tok/s`** | `100%` needle PASS (`50.5K`: `3,727 tok/s`, `#257` shipped in `v1.6.0`) |
+| 💻 **Code (Executable Python / Prediction edit)** | `124.6` / `209.8` | **`127.7`** / **`215.4 tok/s`** | Compiled & passed tests · `HEAD_SCREEN=5` `0-ULP` `3.05×` LM-head |
+| 🧠 **Intelligence Suite (`High-IQ K6/K8` + `Looped v2`)** | `15/18` (`stock`) | **`18/18` (`100%`)** · `10/10` AppSec (`0/4` FP) | Blind parity on math, Raft, Div1 DP, C++/Zig & defensive security audit |
+| 🏎️ **Cold Boot & Cluster Headroom** | `419 s` (`4.9/4.2 GiB`) | **`43.5 s`** (`5.7/5.4 GiB` free w/ both adapters) | **`-90%` boot** (prepared cache) · `2×1M` KV pool · `0` graph evicts |
 
-*Full reproducible scripts, presets & raw JSONL data: [`dsv41-1214-dgx-spark-toolkit`](https://github.com/npushkarev/dsv41-1214-dgx-spark-toolkit) · [`zerozik/dsv41-1214-dgx-spark-benchmarks`](https://huggingface.co/datasets/zerozik/dsv41-1214-dgx-spark-benchmarks).*
+*Full reproducible patches (`0160–0170`), presets & raw JSONL data: [`dsv41-1214-dgx-spark-toolkit`](https://github.com/npushkarev/dsv41-1214-dgx-spark-toolkit) · [`dsv41-sec-audit`](https://github.com/npushkarev/dsv41-sec-audit) · [`zerozik/dsv41-1214-dgx-spark-benchmarks`](https://huggingface.co/datasets/zerozik/dsv41-1214-dgx-spark-benchmarks).*
 
 ---
 
@@ -102,7 +111,7 @@
 - **DevOps / SRE & Cloud-Native:** Kubernetes multi-DC HA architecture, ingress/CNI/EndpointSlice troubleshooting, GitOps (Helm, Argo CD), CI/CD pipelines, Vault/OpenBao secrets automation, Prometheus/PromQL & SLO telemetry
 - **Infrastructure & Automation:** Proxmox / VMware / bare-metal Linux clusters automated end-to-end with **Terraform + Ansible**, hardened for **offline / air-gapped** environments
 - **Linux Internals & High-Speed Networking:** kernel driver development, scheduling, memory management, systemd supervision, dual-rail **200GbE ConnectX-7 RDMA / RoCEv2** tuning
-- **Local AI Systems:** multi-node TP2 LLM serving (`1M` context), EXL3 quantization, Blackwell (`sm_121`) FP8/BF16 CUDA kernels, WhisperX/pyannote pipelines & Qdrant RAG
+- **Local AI Systems:** multi-node TP2 LLM serving (`1M` context), EXL3 quantization, speculative drafting (`DSpine2-b8`), looped-transformer adapters (`LoopLoRA`/`LoopCD`), Blackwell (`sm_121`) FP8/BF16 CUDA kernels, WhisperX/pyannote & Qdrant RAG
 
 #### DevOps, SRE & Infrastructure
 ![Linux](https://img.shields.io/badge/Linux-36A215?style=for-the-badge&logo=linux&logoColor=white)
