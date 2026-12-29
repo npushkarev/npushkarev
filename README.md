@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://npushkarev.github.io/kubernetes-map/"><img src="https://img.shields.io/badge/Live_Demo-Kubernetes_Atlas-326CE5?style=flat-square&logo=kubernetes&logoColor=white" alt="Kubernetes Atlas"></a>
-  <a href="https://huggingface.co/zerozik"><img src="https://img.shields.io/badge/Hugging_Face-zerozik_(800%2B_DL)-FFD21E?style=flat-square&logo=huggingface&logoColor=black" alt="Hugging Face"></a>
+  <a href="https://huggingface.co/zerozik"><img src="https://img.shields.io/badge/Hugging_Face-zerozik_(950%2B_DL)-FFD21E?style=flat-square&logo=huggingface&logoColor=black" alt="Hugging Face"></a>
   <a href="https://www.linkedin.com/in/npushkarev/"><img src="https://img.shields.io/badge/LinkedIn-npushkarev-0A66C2?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
   <a href="https://t.me/strudelll"><img src="https://img.shields.io/badge/Telegram-%40strudelll-2CA5E0?style=flat-square&logo=telegram&logoColor=white" alt="Telegram"></a>
   <a href="mailto:nikita79194106849@gmail.com"><img src="https://img.shields.io/badge/Email-Contact-D14836?style=flat-square&logo=gmail&logoColor=white" alt="Email"></a>
@@ -19,7 +19,7 @@
 | Project | Domain | Highlights |
 | --- | --- | --- |
 | [**kubernetes-map**](https://github.com/npushkarev/kubernetes-map) · [**Live Atlas ↗**](https://npushkarev.github.io/kubernetes-map/) | **DevOps / SRE · K8s** | Interactive Kubernetes architecture guide modeled on a multi-DC banking platform: **10 interactive diagrams**, **32 incident scenarios** (`503`, `CrashLoopBackOff`, `FailedMount`, DC failover, Stand-In), **100 SRE interview Q&A**, downloadable SVG/PNG/PDF |
-| [**dsv41-1214-dgx-spark-toolkit**](https://github.com/npushkarev/dsv41-1214-dgx-spark-toolkit) (`5★`) | **AI Infra · CUDA** | Reproducible 2× NVIDIA DGX Spark (`GB10`) stack for `DeepSeek-V4.1-Flash-1214` (`v1.6.1+`, patches `0160–0170`): **`DSpine2-b8 v3`** (**`109.2 tok/s`** avg / **`174 tok/s`** peak, **`+2.24×`**), **`0xMagnus Looped v2`** (`LoopLoRA r=24` + `L35 halt_head` + `LoopCD-Hidden`, **`18/18`** hard suite), **`dsv41-deep v3.0`** effort-aware Test-Time Scaling + Docker `--network none` code verifier (**`1/4 → 4/4`** A/B), full `4K` prefill (`3,659 / 3,477 tok/s` `128K/256K`), `4.8 GiB` High-IQ `K6/K8` overlay, `0-ULP` Head Screen (`3.05×`), **`41.6 s`** boot (`7.0/6.6 GiB` free) |
+| [**dsv41-1214-dgx-spark-toolkit**](https://github.com/npushkarev/dsv41-1214-dgx-spark-toolkit) (`5★`) | **AI Infra · CUDA** | Reproducible 2× NVIDIA DGX Spark (`GB10`) stack for `DeepSeek-V4.1-Flash-1214` (`v1.6.1+`, patches `0160–0170`): **`DSpine2-b8 v3`** (**`109.2 tok/s`** avg / **`174 tok/s`** peak, **`+2.24×`**), **`0xMagnus Looped v2`** (`LoopLoRA r=24` + `L35 halt_head` + `LoopCD-Hidden`, **`18/18`** hard suite), **`dsv41-deep v4.0`** effort-aware wave-parallel (`C=2`) Test-Time Scaling + **`S*` Test Synthesizer + SymPy Math Oracle + C++20 ASan/UBSan + Live-Thinking Docker Self-Repair** (**`1/4 → 4/4`** A/B, `18.3–24.8s` `Xhigh` / `52.5s` `Max` / `1.04s` `Max` 2/2 consensus), full `4K` prefill (`3,659 / 3,477 tok/s` `128K/256K`), All-in-One High-IQ `K6/K8` checkpoint & `4.8 GiB` overlay, `0-ULP` Head Screen (`3.05×`), **`41.6 s`** boot (`7.0/6.6 GiB` free) |
 | [**dsv41-sec-audit**](https://github.com/npushkarev/dsv41-sec-audit) | **AppSec · AI Agents** | Local defensive source-code security auditor & **MCP server** for `DeepSeek-V4.1-Flash-1214` on 2× DGX Spark: offline `Semgrep` + `ast-grep` + `ripgrep` + `Bandit` recon, KV-prefix caching, hardened `--network none` Docker patch verification, SARIF 2.1.0 & Markdown reports (**`10/10`** live vulns caught, **`0/4`** false positives, `20/20` tests) |
 | [**titan2-linux**](https://github.com/npushkarev/titan2-linux) | **Linux Kernel** | Native **Linux 7.2** (Ubuntu 24.04 ARM64) bring-up on Unihertz Titan 2 (`MT6878`): Mali-G615 Panthor GPU, dual displays, **33 checkpatch-strict kernel drivers** & **9 mainline patch series** |
 | [**tensorfold-dsv41-gb10-patches**](https://github.com/npushkarev/tensorfold-dsv41-gb10-patches) | **Zig · CUDA** | Archive of **55 custom Zig/CUDA patches** (`0069–0123`) targeting Blackwell `sm_121` tensor cores, RoCEv2 TP2 collectives & EXL3 kernels |
@@ -36,10 +36,10 @@
 | [**MiaAI-Lab/DeepSeek-V4.1-2x-DGX-Sparks**](https://github.com/MiaAI-Lab/DeepSeek-V4.1-Flash-1214-2x-DGX-Sparks) (`821★`) | **7 shipped** · 8 open | Shipped in `v1.4.1–v1.6.1`: systemd supervision, RoCE boot barrier, `PfdFp8Scratch` race fix, FP8 MoE prefill (`0129–0130`), `C=1` decode turbo (`0131`), FP8 Engram WKV + CUDA `fuse_dec` (`0132`). In review: `0-ULP` TC Head Screen (`#361`), `dense_gb10` `k2=12` (`#362`), DSML/grammar/session/Engram hardening (`#352–#358`) |
 | [**conan-io/conan**](https://github.com/conan-io/conan) (`9.6k★`) | **1 merged** · 1 open | `clang-cl` C++23 / C++26 / `gnu++` `cppstd_flag` fix ([#19965](https://github.com/conan-io/conan/pull/19965)), `conan.tools.gnu.is_mingw()` helper ([#19963](https://github.com/conan-io/conan/pull/19963)) |
 | [**ollama/ollama**](https://github.com/ollama/ollama) (`192k★`) | 2 open | `mlxrunner` affine quant shape validation ([#16661](https://github.com/ollama/ollama/pull/16661)), `gemma4` text-only config conversion ([#16663](https://github.com/ollama/ollama/pull/16663)) |
-| [**Hugging Face (`zerozik`)**](https://huggingface.co/zerozik) (`800+ DL · 10★`) | **4 releases** | EXL3 `2.9bpw mul1` checkpoint (`478 DL`), `4.8 GiB` High-IQ `K6/K8` overlay, `651 MB` `wo_b` abliterated overlay (`6★`), 2× GB10 A/B benchmark dataset (`329 DL`) |
+| [**Hugging Face (`zerozik`)**](https://huggingface.co/zerozik) ([Collection ↗](https://huggingface.co/collections/zerozik/deepseek-v41-flash-1214-2-nvidia-dgx-spark-gb10-6b253f211aad95663a3fbdd0), `~950 DL · 10★`) | **5 releases** | **All-in-One `2.9bpw-Ablit-High-IQ`** (`K6/K8`), `2.9bpw-Ablit` (`550 DL`), `4.8 GiB` High-IQ `K6/K8` overlay (`4.74×–14.69×` NMSE drop), `651 MB` `wo_b` abliterated overlay (`6★`, ungated), 2× GB10 A/B benchmark dataset (`399 DL`, `8` subsets) |
 
 <details>
-<summary><b>Full PR &amp; Release Ledger</b> (15 merged/shipped · 11 in review · 4 Hugging Face releases)</summary>
+<summary><b>Full PR &amp; Release Ledger</b> (15 merged/shipped · 11 in review · 5 Hugging Face releases)</summary>
 
 <br>
 
@@ -76,11 +76,12 @@
 - 🔄 **in review** [ollama#16661](https://github.com/ollama/ollama/pull/16661) — `mlxrunner`: validate affine quant params against packed tensor shapes
 - 🔄 **in review** [ollama#16663](https://github.com/ollama/ollama/pull/16663) — `convert`: read top-level text fields for text-only `gemma4` configs
 
-**[Hugging Face (`zerozik`)](https://huggingface.co/zerozik)**
-- 🚀 **model** [`zerozik/DeepSeek-V4.1-Flash-1214-EXL3-v3-2.9bpw-Ablit`](https://huggingface.co/zerozik/DeepSeek-V4.1-Flash-1214-EXL3-v3-2.9bpw-Ablit) — ready-to-run 1M-context EXL3 `2.9bpw mul1` checkpoint (`478 DL · 3★`, `0/300` refusals)
-- 🧠 **overlay** [`zerozik/DeepSeek-V4.1-Flash-1214-EXL3-mul1-high-iq-overlay`](https://huggingface.co/zerozik/DeepSeek-V4.1-Flash-1214-EXL3-mul1-high-iq-overlay) — `4.8 GiB` drop-in `K6/K8` High-IQ quantization overlay (`-36.4%` mean KL on sensitive tensors, `+37%` hard reasoning lift)
-- 🧩 **overlay** [`zerozik/DeepSeek-V4.1-Flash-1214-EXL3-mul1-wo_b-drowzeys-ablit`](https://huggingface.co/zerozik/DeepSeek-V4.1-Flash-1214-EXL3-mul1-wo_b-drowzeys-ablit) — `651 MB` drop-in `L10–35 attn.wo_b` EXL3 `5.0 bpw mul1` overlay (`6★`, `mean_roundtrip_nmse = 0.001152`)
-- 📊 **dataset** [`zerozik/dsv41-1214-dgx-spark-benchmarks`](https://huggingface.co/datasets/zerozik/dsv41-1214-dgx-spark-benchmarks) — raw JSONL A/B throughput, 128K/256K needles, `T=1` prose & GB10 CUDA kernel microbenchmarks (`329 DL · 1★`)
+**[Hugging Face (`zerozik`)](https://huggingface.co/zerozik)** · [**DGX Spark Collection ↗**](https://huggingface.co/collections/zerozik/deepseek-v41-flash-1214-2-nvidia-dgx-spark-gb10-6b253f211aad95663a3fbdd0)
+- 🌟 **all-in-one** [`zerozik/DeepSeek-V4.1-Flash-1214-EXL3-v3-2.9bpw-Ablit-High-IQ`](https://huggingface.co/zerozik/DeepSeek-V4.1-Flash-1214-EXL3-v3-2.9bpw-Ablit-High-IQ) — flagship ready-to-run EXL3 `2.9bpw` Abliterated + High-IQ `K6/K8` checkpoint (`4.74×–14.69×` NMSE drop, `0/300` refusals, `18/18` hard suite)
+- 🚀 **model** [`zerozik/DeepSeek-V4.1-Flash-1214-EXL3-v3-2.9bpw-Ablit`](https://huggingface.co/zerozik/DeepSeek-V4.1-Flash-1214-EXL3-v3-2.9bpw-Ablit) — ready-to-run 1M-context EXL3 `2.9bpw mul1` checkpoint (`550 DL · 3★`, `0/300` refusals)
+- 🧠 **overlay** [`zerozik/DeepSeek-V4.1-Flash-1214-EXL3-mul1-high-iq-overlay`](https://huggingface.co/zerozik/DeepSeek-V4.1-Flash-1214-EXL3-mul1-high-iq-overlay) — `4.8 GiB` drop-in `K6/K8` High-IQ quantization overlay (`4.74×–14.69×` lower NMSE across `621` dense matrices: `head 9.56×`, `mtp 14.69×`, `+467.5 MiB/rank`)
+- 🧩 **overlay** [`zerozik/DeepSeek-V4.1-Flash-1214-EXL3-mul1-wo_b-drowzeys-ablit`](https://huggingface.co/zerozik/DeepSeek-V4.1-Flash-1214-EXL3-mul1-wo_b-drowzeys-ablit) — `651 MB` drop-in `L10–35 attn.wo_b` EXL3 `5.0 bpw mul1` overlay (`6★`, ungated, `mean_roundtrip_nmse = 0.001152`)
+- 📊 **dataset** [`zerozik/dsv41-1214-dgx-spark-benchmarks`](https://huggingface.co/datasets/zerozik/dsv41-1214-dgx-spark-benchmarks) — `8` JSONL subsets covering A/B throughput, 128K/256K needles, `DSpine2-b8` + `Looped v2`, `dsv41-deep` TTS A/B & AppSec eval (`399 DL · 1★`)
 
 </details>
 
@@ -100,7 +101,7 @@
 | 🚀 **Cold Prefill (`128K` / `256K` needle)** | `2,980` / `—` | **`3,659`** / **`3,477 tok/s`** | `100%` needle PASS (`50.5K`: `3,727 tok/s`, `#257` shipped in `v1.6.0`) |
 | 💻 **Code (Executable Python / Prediction edit)** | `124.6` / `209.8` | **`127.7`** / **`215.4 tok/s`** | Compiled & passed tests · `HEAD_SCREEN=5` `0-ULP` `3.05×` LM-head |
 | 🧠 **Intelligence Suite (`High-IQ K6/K8` + `Looped v2`)** | `15/18` (`stock`) | **`18/18` (`100%`)** · `10/10` AppSec (`0/4` FP) | Blind parity on math, Raft, Div1 DP, C++/Zig & defensive security audit |
-| 🧪 **Test-Time Scaling (`dsv41-deep v3.0` + Docker verify)** | `1/4` (`direct`) | **`4/4` (`100%`)** (`Xhigh` `122.8s` · `Max` `201.4s`) | Combinatorics, C++20 SPSC compile+run, Python 10 edge tests, AppSec triage |
+| 🧪 **Test-Time Scaling (`dsv41-deep v4.0` + `S*` + SymPy + ASan)** | `1/4` (`direct`) | **`4/4` (`100%`)** (`C=2`: `Xhigh` `18.3–24.8s` · `Max` `52.5s` / `1.04s` 2/2) | `S*` Test Synthesizer, SymPy Math Oracle, C++20 ASan/UBSan, Live-Thinking Docker Self-Repair |
 | 🏎️ **Warm Boot & Full `4K` Prefill Headroom** | `419 s` (`4.9/4.2 GiB`) | **`41.6 s`** (**`7.0 / 6.6 GiB`** free w/ both adapters) | **`-90%` boot** · full `PF_4K` (`0` warnings) · `0` graph evicts |
 
 *Full reproducible patches (`0160–0170`), presets & raw JSONL data: [`dsv41-1214-dgx-spark-toolkit`](https://github.com/npushkarev/dsv41-1214-dgx-spark-toolkit) · [`dsv41-sec-audit`](https://github.com/npushkarev/dsv41-sec-audit) · [`zerozik/dsv41-1214-dgx-spark-benchmarks`](https://huggingface.co/datasets/zerozik/dsv41-1214-dgx-spark-benchmarks).*
