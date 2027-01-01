@@ -33,13 +33,13 @@
 | Repository | Status | Core Contributions |
 | --- | --- | --- |
 | [**ashhart/TensorFold**](https://github.com/ashhart/TensorFold) (`2.9k★`) | **7 merged** | Bit-exact Blackwell CUDA kernels (`fuse_dec` `7.6×`, `x3seg` `2.1×`, `router_group_rot` `1.2×`), RoCEv2 TP2 boot barrier & P-core pinning, DSML tool-call recovery, JSON shadow index |
-| [**MiaAI-Lab/DeepSeek-V4.1-2x-DGX-Sparks**](https://github.com/MiaAI-Lab/DeepSeek-V4.1-Flash-1214-2x-DGX-Sparks) (`821★`) | **7 shipped** · 8 open | Shipped in `v1.4.1–v1.6.1`: systemd supervision, RoCE boot barrier, `PfdFp8Scratch` race fix, FP8 MoE prefill (`0129–0130`, independently adopted & credited in PLI Labs [`DGX-MegaSpeed-Honeypot`](https://github.com/PLI-Labs/DGX-MegaSpeed-Honeypot) `SparkIndex 77.2`), `C=1` decode turbo (`0131`), FP8 Engram WKV + CUDA `fuse_dec` (`0132`). In review: `0-ULP` TC Head Screen (`#361`), `dense_gb10` `k2=12` (`#362`), DSML/grammar/session/Engram hardening (`#352–#358`) |
+| [**MiaAI-Lab/DeepSeek-V4.1-2x-DGX-Sparks**](https://github.com/MiaAI-Lab/DeepSeek-V4.1-Flash-1214-2x-DGX-Sparks) (`821★`) | **13 shipped** · 2 open | Shipped in `v1.4.1–v1.7.1`: systemd supervision, RoCE boot barrier, `PfdFp8Scratch` race fix, FP8 MoE prefill (`0129–0130`, independently adopted & credited in PLI Labs [`DGX-MegaSpeed-Honeypot`](https://github.com/PLI-Labs/DGX-MegaSpeed-Honeypot) `SparkIndex 77.2`), `C=1` decode turbo (`0131`), FP8 Engram WKV + CUDA `fuse_dec` (`0132`), DSML/grammar/Engram/shared-BF16/`LOOP_GUARD_STOP`/`dense_gb10` `k2=12` (`#352–#354`, `#356–#357`, `#362`). In review: `0-ULP` TC Head Screen (`#361`), session disk-fault survival (`#358`) |
 | [**conan-io/conan**](https://github.com/conan-io/conan) (`9.6k★`) | **1 merged** · 1 open | `clang-cl` C++23 / C++26 / `gnu++` `cppstd_flag` fix ([#19965](https://github.com/conan-io/conan/pull/19965)), `conan.tools.gnu.is_mingw()` helper ([#19963](https://github.com/conan-io/conan/pull/19963)) |
 | [**ollama/ollama**](https://github.com/ollama/ollama) (`192k★`) | 2 open | `mlxrunner` affine quant shape validation ([#16661](https://github.com/ollama/ollama/pull/16661)), `gemma4` text-only config conversion ([#16663](https://github.com/ollama/ollama/pull/16663)) |
 | [**Hugging Face (`zerozik`)**](https://huggingface.co/zerozik) ([Collection ↗](https://huggingface.co/collections/zerozik/deepseek-v41-flash-1214-2-nvidia-dgx-spark-gb10-6b253f211aad95663a3fbdd0), `1,170+ DL · 12★`) | **5 releases** | **All-in-One `2.9bpw-Ablit-High-IQ`** (`K6/K8`), `2.9bpw-Ablit` (`644 DL`), `4.8 GiB` High-IQ `K6/K8` overlay (`4.74×–14.69×` NMSE drop), `651 MB` `wo_b` abliterated overlay (`6★`, ungated), 2× GB10 A/B benchmark dataset (`493 DL`, `8` subsets) |
 
 <details>
-<summary><b>Full PR &amp; Release Ledger</b> (15 merged/shipped · 11 in review · 5 Hugging Face releases)</summary>
+<summary><b>Full PR &amp; Release Ledger</b> (21 merged/shipped · 5 in review · 5 Hugging Face releases)</summary>
 
 <br>
 
@@ -60,14 +60,14 @@
 - ✅ **shipped (`v1.6.0`, `0129–0130`)** [#257](https://github.com/MiaAI-Lab/DeepSeek-V4.1-Flash-1214-2x-DGX-Sparks/pull/257) — opt-in FP8 `QMMA.16832` routed MoE EXL3 prefill + BF16 `down2` + TC router + persistent 4K ws (`3,727 tok/s` 50.5K; independently confirmed at `+21.2%` by `@karypid`)
 - ✅ **shipped (`v1.6.1`, `0131`)** [#262](https://github.com/MiaAI-Lab/DeepSeek-V4.1-Flash-1214-2x-DGX-Sparks/pull/262) — bit-exact `C=1` decode turbo (`router_gemv` `1.6–1.9×`, `x3ld_epi.down PD=2`, graphed `top_k` Markov, DSML orphan recovery)
 - ✅ **shipped (`v1.6.1`, `0132`)** [#263](https://github.com/MiaAI-Lab/DeepSeek-V4.1-Flash-1214-2x-DGX-Sparks/pull/263) — bit-exact native CUDA `fuse_dec` + `x3seg.rot_in` + paired `router_group_rot` + opt-in FP8 E4M3 Engram `W_K`/`W_V` (`-157.2 MB/rank`, `2.0×` decode)
+- ✅ **shipped (`v1.7.0–v1.7.1`)** [#362](https://github.com/MiaAI-Lab/DeepSeek-V4.1-Flash-1214-2x-DGX-Sparks/pull/362) — unlock `dense_gb10` 8-warp split-K for `6.0 bpw` (`k2=12`) dense projections
+- ✅ **shipped (`v1.7.0–v1.7.1`)** [#357](https://github.com/MiaAI-Lab/DeepSeek-V4.1-Flash-1214-2x-DGX-Sparks/pull/357) — opt-in shared cuBLASLt BF16 decode plan for batch-invariant GEMMs (`#160`)
+- ✅ **shipped (`v1.7.0–v1.7.1`)** [#356](https://github.com/MiaAI-Lab/DeepSeek-V4.1-Flash-1214-2x-DGX-Sparks/pull/356) — expose `LOOP_GUARD_STOP` (`--loop-guard-stop`) to halt agent loop storms (`#330`)
+- ✅ **shipped (`v1.7.0–v1.7.1`)** [#354](https://github.com/MiaAI-Lab/DeepSeek-V4.1-Flash-1214-2x-DGX-Sparks/pull/354) — bound Engram `io_uring`/AIO reap waits (scaling with `TF_DSV41_ENGRAM_WAIT_S`) and lower default gate wait to `60 s` (`#295`)
+- ✅ **shipped (`v1.7.0–v1.7.1`)** [#353](https://github.com/MiaAI-Lab/DeepSeek-V4.1-Flash-1214-2x-DGX-Sparks/pull/353) — trigger DSML auto grammar on native calls, recover ASCII drift, unclosed multi-block DSML & `tool_call` wrapper (`#329`)
+- ✅ **shipped (`v1.7.0–v1.7.1`)** [#352](https://github.com/MiaAI-Lab/DeepSeek-V4.1-Flash-1214-2x-DGX-Sparks/pull/352) — opt-in `TOOL_NONE_GRAMMAR` decode suppression & truncated DSML opener stripping (`#336`)
 - 🔄 **in review** [#361](https://github.com/MiaAI-Lab/DeepSeek-V4.1-Flash-1214-2x-DGX-Sparks/pull/361) — `0-ULP` Certified 4-bit/5-bit TC shadow LM-head screen (`HEAD_SCREEN=0|4|5`, `3.05×` LM-head speedup, temperature-aware exact `min_p`)
-- 🔄 **in review** [#362](https://github.com/MiaAI-Lab/DeepSeek-V4.1-Flash-1214-2x-DGX-Sparks/pull/362) — unlock `dense_gb10` 8-warp split-K for `6.0 bpw` (`k2=12`) dense projections
 - 🔄 **in review** [#358](https://github.com/MiaAI-Lab/DeepSeek-V4.1-Flash-1214-2x-DGX-Sparks/pull/358) — session identity eviction (`Spill`/`evictNamed`/`Want.resolve`) and sync/async disk-fault survival (`#337`)
-- 🔄 **in review** [#357](https://github.com/MiaAI-Lab/DeepSeek-V4.1-Flash-1214-2x-DGX-Sparks/pull/357) — opt-in shared cuBLASLt BF16 decode plan for batch-invariant GEMMs (`#160`)
-- 🔄 **in review** [#356](https://github.com/MiaAI-Lab/DeepSeek-V4.1-Flash-1214-2x-DGX-Sparks/pull/356) — expose `LOOP_GUARD_STOP` (`--loop-guard-stop`) to halt agent loop storms (`#330`)
-- 🔄 **in review** [#354](https://github.com/MiaAI-Lab/DeepSeek-V4.1-Flash-1214-2x-DGX-Sparks/pull/354) — bound Engram `io_uring`/AIO reap waits (scaling with `TF_DSV41_ENGRAM_WAIT_S`) and lower default gate wait to `60 s` (`#295`)
-- 🔄 **in review** [#353](https://github.com/MiaAI-Lab/DeepSeek-V4.1-Flash-1214-2x-DGX-Sparks/pull/353) — trigger DSML auto grammar on native calls, recover ASCII drift, unclosed multi-block DSML & `tool_call` wrapper (`#329`)
-- 🔄 **in review** [#352](https://github.com/MiaAI-Lab/DeepSeek-V4.1-Flash-1214-2x-DGX-Sparks/pull/352) — opt-in `TOOL_NONE_GRAMMAR` decode suppression & truncated DSML opener stripping (`#336`)
 - 📊 **benchmarks** [#170](https://github.com/MiaAI-Lab/DeepSeek-V4.1-Flash-1214-2x-DGX-Sparks/issues/170) — full 2× DGX Spark `C=1` A/B knob matrix
 
 **[conan-io/conan](https://github.com/conan-io/conan)** & **[ollama/ollama](https://github.com/ollama/ollama)**
